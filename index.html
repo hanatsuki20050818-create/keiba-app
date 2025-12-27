@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>馬券チェック判定</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#007aff">
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    .section {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+    button {
+      padding: 10px;
+      font-size: 16px;
+      width: 100%;
+    }
+    label {
+      display: block;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🔒 ロック画面 -->
+<div id="lockScreen" class="section">
+  <h2>🔒 パスコード入力</h2>
+  <input type="password" id="passInput" placeholder="4桁パスコード"
+         maxlength="4" style="font-size:18px; padding:10px; width:100%;">
+  <button onclick="unlock()">解除</button>
+  <p id="lockMsg" style="color:red; text-align:center;"></p>
+</div>
+
+<!-- 📱 アプリ本体 -->
+<div id="appBody" style="display:none;">
+
+  <h1>馬券チェック判定</h1>
+
+  <div class="section">
+    <h2>チェックリスト</h2>
+
+    <label><input type="checkbox"> 馬場傾向と合う</label>
+    <label><input type="checkbox"> 脚質が噛み合う</label>
+    <label><input type="checkbox"> 枠が有利</label>
+    <label><input type="checkbox"> 騎手タイプ一致</label>
+    <label><input type="checkbox"> 馬体重プラス評価</label>
+    <label><input type="checkbox"> 過剰人気ではない</label>
+
+    <p style="margin-top:10px;">
+      ○6個：本命<br>
+      ○4〜5：相手<br>
+      ○3以下：切り
+    </p>
+  </div>
+
+</div>
+
+<script>
+  const PASSCODE = "1234"; // ← 好きな4桁に変更してOK
+
+  function unlock() {
+    const input = document.getElementById("passInput").value;
+    const msg = document.getElementById("lockMsg");
+
+    if (input === PASSCODE) {
+      localStorage.setItem("keiba_unlocked", "yes");
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("appBody").style.display = "block";
+    } else {
+      msg.textContent = "パスコードが違います";
+    }
+  }
+
+  window.onload = () => {
+    if (localStorage.getItem("keiba_unlocked") === "yes") {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("appBody").style.display = "block";
+    }
+  };
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+  }
+</script>
+
+</body>
+</html>

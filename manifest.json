@@ -1,0 +1,8 @@
+{
+  "name": "馬券チェック判定",
+  "short_name": "馬券チェック",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#007aff"
+}
